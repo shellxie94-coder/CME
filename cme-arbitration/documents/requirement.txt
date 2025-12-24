@@ -1,0 +1,41 @@
+Assignment 
+You are given a set of packet captures from market data recorders:
+
+This set contains data captured from the CME, specifically side A and B of incremental market data channel 310 (ES futures). 
+Sides A and B are disseminated on UDP channels 14310 and 15310, respectively.
+The files are xz-compressed, and packets are stamped with a Metamako trailer.
+
+
+The goal of this assignment is to perform feed arbitration on both channels and to compute the following statistics:
+
+Total number of packets per side
+Number of packets in A without a corresponding counterpart in B, and vice versa
+Number of packets when A is faster than B, and vice versa
+Average speed advantage (time difference) per channel, conditioned on being the faster one
+Feed arbitration needs to be performed on the exchange packet sequence number which can be found at the beginning of the UDP payload, as described here: MDP 3.0 (Please note that CME disseminates information in Little Endian byte order)
+
+
+Packet arrival time-stamps shall be extracted from the Metamako trailer located after the UDP payload. The trailer is 20 bytes long.
+The relevant information is located at the following offsets:
+offset 8: seconds since Unix epoch (length: 4 bytes)
+offset 12: nano second correction (length: 4 bytes)
+
+Resources: 
+Input files attached 
+CME MDP 3.0 specs: https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457638617/MDP+3.0+-+SBE+Technical+Headers
+
+Please write a C++ program that:
+
+Accepts the directory containing the input files as an argument (handling compressed files is out of scope)
+Prints the statistics to standard out
+Provide your solution as a docker image
+Design requirements:
+
+Please use Object-oriented design with a suitable class hierarchy when building your solution.
+Pay particular attention to encapsulation, and the public interface of your classes.
+Please include unit tests.
+Max time spent: 4 hours 
+
+Note that whilst solving the challenge is obviously part of the task, we are more interested in understanding how you approach the problem, the design you come up with, code clarity, and how easy it will be to build upon / have your colleagues work with it / refactor etc.
+
+Please feel free to use any libraries you like (for example for reading pcap), but do what you can to make it easy for us to run it in the same environment you had.
